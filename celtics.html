@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
   <meta name="description" content="An interactive Tableau dashboard exploring the 2024 Celtics across 330 NBA team-seasons, with SQL analysis, findings, and limitations.">
   <title>Championship DNA — Jack Noble</title>
   <link rel="canonical" href="https://jacknoble.org/celtics.html">
@@ -11,105 +12,197 @@
   <meta property="og:title" content="Championship DNA — Jack Noble">
   <meta property="og:description" content="Explore Boston's 2024 dominance through four Tableau charts covering 330 team-seasons and 11 champions.">
   <meta name="twitter:card" content="summary">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Literata:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260924">
-  <style>
-    .dashboard-section{width:min(100% - 48px,1200px);margin:64px auto 0}
-    .dashboard-section h2{font:400 clamp(2.35rem,4vw,3.45rem)/1.12 var(--font-serif);letter-spacing:-.055em}
-    .dashboard-section p,.dashboard-section li{max-width:930px;color:var(--muted)}
-    .dashboard-frame{display:block;width:100%;height:1850px;border:1px solid var(--line);background:var(--white);margin-top:28px}
-    .dashboard-section li{margin-block:10px}
-    @media(max-width:1247px){.dashboard-frame{height:1910px}}
-  </style>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261119">
+  <link rel="stylesheet" href="case-studies.css">
+  <script src="assets/case-charts.js" defer></script>
+  <script src="assets/tableau.js" defer></script>
 </head>
-<body class="case-page">
+<body class="case-study">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="wordmark" href="index.html" aria-label="Jack Noble, home">J<span class="mark-dot">.</span>N</a>
-    <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
-    <a class="header-link" href="assets/Jack-Noble-Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+  <header class="home-header wrap">
+    <a class="home-brand" href="./">Jack Noble</a>
+    <nav class="home-nav" aria-label="Main navigation">
+      <a href="index.html#work" aria-current="location">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="/lab/">Lab</a>
+      <a href="running/">Running</a>
+    </nav>
+    <a class="button button-outline home-resume" href="assets/Jack-Noble-Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
   </header>
-  <main id="main">
-    <section class="page-hero wrap">
-      <p class="eyebrow">CASE STUDY 02 · COMPLETED ANALYSIS</p>
-      <h1>A closer look at championship teams.</h1>
-      <p>How dominant were the 2023–24 Boston Celtics? I used SQL and Tableau to compare Boston with the league, 11 champions, and 330 regular-season team-seasons from 2013–14 through 2023–24.</p>
-      <div class="meta-row"><span>SQL</span><span>Tableau</span><span>Sports analytics</span></div>
-    </section>
-    <section class="case-baseline" aria-label="Championship DNA at a glance"><div class="wrap">
-      <p class="case-kicker">The study at a glance</p>
-      <dl class="case-stats"><div><dt>Team-seasons studied</dt><dd>330</dd></div><div><dt>Champions compared</dt><dd>11</dd></div><div><dt>Boston scoring margin</dt><dd>+11.34</dd></div></dl>
-    </div></section>
-    <section class="dashboard-section" aria-labelledby="dashboard-title">
-      <p class="eyebrow">INTERACTIVE TABLEAU DASHBOARD</p>
-      <h2 id="dashboard-title">How dominant were the 2023–24 Celtics?</h2>
-      <p>Explore the 2024 league comparison, Boston's scoring-margin trend, the 11 champions, and the top historical scoring margins. Select a mark to inspect its details. Scoring margin is points scored minus points allowed per game.</p>
-      <p><a href="https://public.tableau.com/views/CelticsChampionshipAnalysis-publishready/Howdominantwerethe2023-24BostonCeltics" target="_blank" rel="noopener noreferrer">Open the dashboard on Tableau Public ↗</a></p>
-      <iframe class="dashboard-frame" id="celtics-dashboard" title="Celtics Championship Analysis: four interactive Tableau charts" loading="lazy" src="https://public.tableau.com/views/CelticsChampionshipAnalysis-publishready/Howdominantwerethe2023-24BostonCeltics?:embed=yes&amp;:showVizHome=no&amp;:tabs=no&amp;device=phone"></iframe>
-      <script>
-        (() => {
-          const frame = document.getElementById('celtics-dashboard');
-          const compact = window.matchMedia('(max-width: 1247px)');
-          const updateLayout = () => {
-            const url = new URL(frame.src);
-            url.searchParams.set('device', compact.matches ? 'phone' : 'desktop');
-            if (url.href !== frame.src) frame.src = url.href;
-          };
-          updateLayout();
-          compact.addEventListener('change', updateLayout);
-        })();
-      </script>
-      <h3>Key findings</h3>
-      <ul>
-        <li>Boston finished 64–18 with a +11.34-point scoring margin per game, leading the 2023–24 league.</li>
-        <li>That margin ranks second among the 330 team-seasons studied, behind the 2016–17 Warriors at +11.63.</li>
-        <li>Only four of the 11 champions led their league in regular-season scoring margin. Dominant regular-season results did not guarantee a title.</li>
-      </ul>
-      <p>These findings remain readable if the interactive dashboard does not load. The analysis is descriptive, covers regular seasons from 2013–14 through 2023–24, and is not adjusted for pace or era.</p>
-      <p class="record-sources">Data: Wyatt Walsh's nbadb/Kaggle dataset (2013–14 to 2022–23; CC BY-SA 4.0), BoxScore Lab (2023–24; CC BY 4.0), and NBA Stats. Derived summaries are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-    </section>
-    <div class="case-body wrap">
-      <article class="case-content">
-        <p class="eyebrow">01 / THE QUESTION</p>
-        <h2>Dominant in their season. Unusual across eleven.</h2>
-        <p>Boston's 64–18 record tells one part of the story. I wanted to understand how far the 2023–24 Celtics separated from their league, how that season compared with Boston's earlier teams, and where it stood among recent champions and non-champions.</p>
-        <p>The dashboard connects four views: a league-wide comparison of three-point attempt share and scoring margin, Boston's eleven-season margin trend, the eleven champions, and the ten highest-margin team-seasons in the study.</p>
 
-        <p class="eyebrow case-step">02 / THE DATASET</p>
-        <h2>330 team-seasons, including non-champions.</h2>
-        <p>The dataset covers all 30 NBA teams in each regular season from 2013–14 through 2023–24. Each of its 330 rows represents one team in one season; eleven rows are championship teams. Playoff games are excluded from the metrics, and championship outcomes are joined separately as labels.</p>
-        <p>Historical game records come from nbadb/Kaggle through 2022–23, with BoxScore Lab supplying 2023–24. Python normalizes team abbreviations and converts games into reciprocal team-game records, then SQLite aggregates the season totals. Tableau uses the derived season summaries.</p>
-        <p>The saved audit checks season coverage, expected game counts, reciprocal scores, and one champion per season. All 60 team records and scoring averages checked against BoxScore Lab standings for 2022–23 and 2023–24 reconcile without mismatches.</p>
+  <main id="main" tabindex="-1">
+    <section class="case-hero wrap" aria-labelledby="case-title">
+      <a class="case-breadcrumb" href="index.html#work">Back to Selected Work</a>
+      <p class="technical-label">Championship DNA / Data analytics</p>
+      <h1 id="case-title">How dominant were the 2023–24 Celtics?</h1>
+      <p class="case-lead">Compare Boston with 330 regular-season team-seasons and 11 champions from 2013–14 to 2023–24.</p>
+      <p class="case-role">Jack Noble · Data preparation, SQL analysis and Tableau dashboard</p>
+      <div class="home-actions">
+        <a class="button button-primary" href="#findings">Read the findings</a>
+        <a class="button button-outline" href="#sql-sample">View SQL sample</a>
+      </div>
+    </section>
 
-        <p class="eyebrow case-step">03 / THE METHOD</p>
-        <h2>Aggregate first, then compare.</h2>
-        <p>Scoring margin is total points scored minus total points allowed, divided by actual games played. It is not possession-adjusted net rating. Using actual games accounts for the shortened 2019–20 and 2020–21 seasons. Shooting and ball-management ratios divide season totals rather than averaging game-level percentages.</p>
-        <p>SQL window functions rank teams within each season and across the full study period. The historical ranking keeps non-champions in the comparison, so the dashboard can show that a strong regular season did not guarantee a title. This excerpt from the project's historical-margin view ranks the unrounded values:</p>
-        <pre class="sql-sample"><code>SELECT season, team, games,
+    <section class="case-section case-section--surface" id="findings" aria-labelledby="findings-title">
+      <div class="wrap">
+        <h2 class="case-heading" id="findings-title">The comparison</h2>
+        <dl class="case-metrics">
+          <div><dt>Team-seasons</dt><dd>330</dd></div>
+          <div><dt>Champions</dt><dd>11</dd></div>
+          <div><dt>Boston margin</dt><dd>+11.34</dd></div>
+        </dl>
+
+        <div data-chart-switcher>
+          <fieldset class="case-chart-controls" data-chart-controls hidden>
+            <legend>Compare scoring margins</legend>
+            <label><input type="radio" name="celtics-view" value="history" checked> Across the study</label>
+            <label><input type="radio" name="celtics-view" value="season"> 2023–24 season</label>
+          </fieldset>
+
+          <div class="case-grid case-grid--two" data-chart-view="history">
+            <figure class="case-card case-figure" aria-labelledby="historical-chart-title">
+              <p class="technical-label">2013–14 to 2023–24</p>
+              <h3 id="historical-chart-title">Scoring margin per game</h3>
+              <div class="case-plot" data-table-chart data-direction="horizontal" data-unit="points per game" data-max="12" data-point-label="Inspect a team-season"></div>
+              <figcaption>The top two among 330 team-seasons. The 2016–17 Warriors and 2023–24 Celtics both won the championship.</figcaption>
+            </figure>
+            <div class="case-card">
+              <table class="case-table" data-chart-table>
+                <caption>Published figures across the study</caption>
+                <thead><tr><th scope="col">Team-season</th><th scope="col">Margin (points/game)</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2016–17 Warriors</th><td data-value="11.63">+11.63</td></tr>
+                  <tr data-highlight><th scope="row">2023–24 Celtics</th><td data-value="11.34">+11.34</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="case-grid case-grid--two" data-chart-view="season">
+            <figure class="case-card case-figure" aria-labelledby="season-chart-title">
+              <p class="technical-label">2023–24 regular season</p>
+              <h3 id="season-chart-title">Scoring margin per game</h3>
+              <div class="case-plot" data-table-chart data-direction="horizontal" data-unit="points per game" data-max="12" data-point-label="Inspect a team-season"></div>
+              <figcaption>Boston, the eventual champion, finished 3.93 points per game ahead of second-place Oklahoma City in the regular-season margin ranking.</figcaption>
+            </figure>
+            <div class="case-card">
+              <table class="case-table" data-chart-table>
+                <caption>Published figures for the 2023–24 season</caption>
+                <thead><tr><th scope="col">Team-season</th><th scope="col">Margin (points/game)</th></tr></thead>
+                <tbody>
+                  <tr data-highlight><th scope="row">2023–24 Celtics</th><td data-value="11.34">+11.34</td></tr>
+                  <tr><th scope="row">2023–24 Thunder</th><td data-value="7.41">+7.41</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-note">
+          <h3>Key findings</h3>
+          <p>Boston finished 64–18, led the league in scoring margin, and ranked second across the 11-season study. Only four of the 11 champions led their league in regular-season margin, though all 11 ranked in the top six.</p>
+          <p>The 2015–16 Warriors and Spurs both exceeded a ten-point margin and fell short of a title. Boston’s own margin rose from +6.52 to +11.34 between 2022–23 and 2023–24, while its three-point attempt share fell from 47.98% to 47.08%.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 class="case-heading" id="method-title">Aggregate first, then compare</h2>
+        <p class="case-lead">I used regular-season scoring margin per game to compare Boston with its season and the full study period.</p>
+        <div class="case-grid case-grid--three">
+          <article class="case-card">
+            <p class="technical-label">Data</p>
+            <h3>Scope and provenance</h3>
+            <p>The study covers all 30 teams in each of 11 regular seasons. Historical games come from the nbadb/Kaggle dataset, with BoxScore Lab supplying 2023–24. Championship outcomes are separate labels. Playoff games are excluded from the metrics.</p>
+          </article>
+          <article class="case-card">
+            <p class="technical-label">Implementation</p>
+            <h3>Python and SQLite</h3>
+            <p>I normalized team abbreviations and converted games into reciprocal team-game records. SQLite aggregates the season totals and uses window functions to rank teams within a season and across the study.</p>
+          </article>
+          <article class="case-card">
+            <p class="technical-label">Limits</p>
+            <h3>Descriptive evidence</h3>
+            <p>The scope is 2013–14 through 2023–24. Per-game margin gives a baseline for comparison. The analysis uses no adjustments for pace, era, schedule, or overtime, and did not run a predictive or causal test.</p>
+          </article>
+        </div>
+
+        <details class="case-disclosure">
+          <summary>Read the calculation and validation checks</summary>
+          <p>Scoring margin is total points scored minus total points allowed, divided by actual games played. This accommodates the shortened 2019–20 and 2020–21 seasons. The calculation uses points per game rather than possessions. Shooting and ball-management ratios use season totals.</p>
+          <p>The saved audit checks season coverage, expected game counts, reciprocal scores, and one champion per season. All 60 team records and scoring averages checked against BoxScore Lab standings for 2022–23 and 2023–24 reconciled.</p>
+          <p>Tableau’s league scatterplot uses three-point attempts divided by total field-goal attempts. That measures shot selection. The champion view ranks each champion within its own season. Consider injuries, roster availability, playoff opposition, and repeated franchises when interpreting comparisons.</p>
+          <p>This excerpt ranks the unrounded margins from the full study’s season summaries.</p>
+          <pre class="case-code"><code>SELECT season, team, games,
        wins, losses, margin_pg,
        is_champion,
        RANK() OVER (
          ORDER BY margin_pg DESC
        ) AS historical_margin_rank
 FROM team_season;</code></pre>
-        <p>The league scatterplot uses three-point attempt share: three-point attempts divided by all field-goal attempts. That measure describes shot selection, not shot quality or a causal explanation of winning. The champion panel's rank labels refer to each champion's scoring-margin rank within its own season.</p>
+        </details>
+      </div>
+    </section>
 
-        <p class="eyebrow case-step">04 / THE TAKEAWAY</p>
-        <h2>Boston's separation was exceptional.</h2>
-        <p>Boston led the 2023–24 league with a +11.34-point margin per game. Oklahoma City followed at +7.41, a gap of 3.93 points. Across all 330 team-seasons, Boston ranked second behind the 2016–17 Warriors at +11.63.</p>
-        <p>Boston's margin rose from +6.52 in 2022–23 to +11.34 in 2023–24. Its three-point attempt share fell slightly, from 47.98% to 47.08%, so the improvement cannot be explained simply as taking a larger share of threes.</p>
-        <p>Only four of the eleven champions led their regular-season league in scoring margin, although all eleven ranked in the top six. The 2015–16 Warriors and Spurs both exceeded a ten-point margin and did not win the title. The result supports a descriptive claim about Boston's dominance, not a rule for predicting champions.</p>
-        <div class="aside-note">Scope and limitations: this study covers 2013–14 through 2023–24, not all NBA history. Per-game margin is not adjusted for pace, schedule, overtime, or era. The analysis does not account for injuries, roster availability, or playoff opposition. Repeated franchises are not independent experiments, and no held-out prediction test or causal analysis was performed.</div>
+    <section class="case-section case-section--tint" aria-labelledby="dashboard-title">
+      <div class="wrap">
+        <h2 class="case-heading" id="dashboard-title">Explore four Tableau views</h2>
+        <p>Inspect the league comparison, Boston’s eleven-season trend, the 11 champions, and the ten highest scoring margins. Load the embed to connect to Tableau Public.</p>
+        <div class="home-actions">
+          <button type="button" class="button button-primary" data-tableau-button aria-expanded="false" aria-controls="tableau-embed" hidden>Load Tableau dashboard</button>
+          <a class="button button-outline" data-tableau-link href="https://public.tableau.com/views/CelticsChampionshipAnalysis-publishready/Howdominantwerethe2023-24BostonCeltics" target="_blank" rel="noopener noreferrer">Open the dashboard on Tableau Public</a>
+        </div>
+        <p class="case-note" role="status" data-tableau-status></p>
+        <div id="tableau-embed" data-tableau-container hidden></div>
+      </div>
+    </section>
 
-        <p class="eyebrow case-step">05 / SOURCES</p>
-        <h2>Sources and attribution</h2>
-        <p class="record-sources">Historical games: Wyatt Walsh's <a href="https://github.com/wyattowalsh/nbadb" target="_blank" rel="noopener noreferrer">nbadb</a> / <a href="https://www.kaggle.com/datasets/wyattowalsh/basketball" target="_blank" rel="noopener noreferrer">Kaggle basketball release</a> (2013–14 through 2022–23; CC BY-SA 4.0). Recent games and reconciliation standings: <a href="https://boxscorelab.com/downloads/" target="_blank" rel="noopener noreferrer">BoxScore Lab</a> (CC BY 4.0; source snapshot through September 21, 2026, build 20260922T0220). Upstream statistics: NBA Stats. Championship labels: <a href="https://www.nba.com/news/history-nba-champions" target="_blank" rel="noopener noreferrer">NBA champion history</a>. Derived summaries are offered under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. The saved build audit records source hashes, coverage, and reconciliation results.</p>
-        <p><a class="back-link" href="index.html#work">← Back to selected work</a></p>
-      </article>
-    </div>
+    <section class="case-section" aria-labelledby="sources-title">
+      <div class="wrap">
+        <h2 class="case-heading" id="sources-title">Sources and reproducibility</h2>
+        <div class="case-grid case-grid--two">
+          <article class="case-card" id="sql-sample">
+            <p class="technical-label">Reproducible sample</p>
+            <h3>Five champions</h3>
+            <p><a class="button button-primary" href="/lab/basketball-sql-explorer/">Launch Basketball SQL Explorer</a></p>
+            <p>The public SQLite example compares regular-season win percentages for five champions using the wins and losses in its CSV. The full study uses separate source data and covers scoring margins across 330 team-seasons.</p>
+            <pre class="case-code"><code>SELECT team_name, year, wins, losses,
+       ROUND(100.0 * wins /
+         (wins + losses), 1) AS win_pct
+FROM championship_teams
+ORDER BY win_pct DESC, year DESC;</code></pre>
+            <p>Run the sample from the repository root with Python 3.</p>
+            <pre class="case-code"><code>python projects/championship-dna/analyze.py</code></pre>
+            <p><a href="https://github.com/Jnoble555/personal-website/tree/main/projects/championship-dna" target="_blank" rel="noopener noreferrer">View the SQLite code and sample data</a></p>
+          </article>
+          <article class="case-card">
+            <h3>Data sources and attribution</h3>
+            <ul>
+              <li>Historical games from 2013–14 through 2022–23: Wyatt Walsh’s <a href="https://github.com/wyattowalsh/nbadb" target="_blank" rel="noopener noreferrer">nbadb</a> / <a href="https://www.kaggle.com/datasets/wyattowalsh/basketball" target="_blank" rel="noopener noreferrer">Kaggle basketball release</a> (CC BY-SA 4.0).</li>
+              <li>Recent games and reconciliation standings: <a href="https://boxscorelab.com/downloads/" target="_blank" rel="noopener noreferrer">BoxScore Lab</a> (CC BY 4.0, snapshot through September 21, 2026, build 20260922T0220).</li>
+              <li>Upstream statistics: NBA Stats. Championship labels: <a href="https://www.nba.com/news/history-nba-champions" target="_blank" rel="noopener noreferrer">NBA champion history</a>.</li>
+            </ul>
+            <p>The derived summaries are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. The saved build audit records source hashes, coverage, and reconciliation results.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer wrap"><span>© 2026 Jack Noble</span><div><a href="mailto:jnoble12@fordham.edu">Email</a><a href="https://www.linkedin.com/in/john-noble5/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></footer>
+
+  <footer class="case-next wrap" aria-labelledby="more-work-title">
+    <h2 class="case-heading" id="more-work-title">More work</h2>
+    <div class="home-actions">
+      <a class="button button-primary" href="index.html#work">Selected work</a>
+      <a class="button button-outline" href="ultratrain.html">Read UltraTrain</a>
+    </div>
+    <nav class="home-footer-nav" aria-label="Footer navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="mailto:jnoble12@fordham.edu">Email</a>
+      <a href="https://www.linkedin.com/in/john-noble5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </footer>
 </body>
 </html>

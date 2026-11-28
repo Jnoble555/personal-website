@@ -13,85 +13,206 @@
   <meta property="og:image" content="https://jacknoble.org/assets/ultratrain-dashboard-excerpt.png">
   <meta property="og:image:alt" content="Annotated UltraTrain dashboard with training volume and race pacing.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Literata:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260924">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261119">
+  <link rel="stylesheet" href="case-studies.css">
+  <script src="assets/case-charts.js" defer></script>
 </head>
-<body class="ultra-page">
+<body class="case-study">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="wordmark" href="index.html" aria-label="Jack Noble, home">J<span class="mark-dot">.</span>N</a>
-    <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
-    <a class="header-link" href="assets/Jack-Noble-Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+  <header class="home-header wrap">
+    <a class="home-brand" href="index.html">Jack Noble</a>
+    <nav class="home-nav" aria-label="Main navigation">
+      <a href="index.html#work" aria-current="true">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="/lab/">Lab</a>
+      <a href="running/">Running</a>
+    </nav>
+    <a class="button button-outline home-resume" href="assets/Jack-Noble-Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
   </header>
-  <main id="main">
-    <section class="ultra-hero wrap" aria-labelledby="ultra-title">
-      <p class="eyebrow">UltraTrain / Product + data case study / 2026–2027</p>
-      <h1 id="ultra-title">What a 50-mile race <br>can teach a 100-mile build.</h1>
-      <p class="ultra-lead">I turned a Strava account export into a private training dashboard: one that reconstructs my first ultramarathon build, shows race-day pacing, and makes a 28-week plan measurable as new runs arrive.</p>
-      <p class="ultra-meta"><strong>My role:</strong> Product design, data pipeline and analysis <span aria-hidden="true">·</span> <strong>Tools:</strong> Python, HTML/CSS, Strava export</p>
+
+  <main id="main" tabindex="-1">
+    <section class="case-hero wrap" aria-labelledby="ultra-title">
+      <a class="case-breadcrumb" href="index.html#work">Back to selected work</a>
+      <p class="technical-label">UltraTrain / Product case study</p>
+      <h1 id="ultra-title">What a 50-mile race can teach a 100-mile build.</h1>
+      <p class="case-lead">A private training dashboard that turns a race and its training history into a useful review.</p>
+      <p class="case-role">Jack Noble · Product design, data pipeline and analysis · Python</p>
+      <div class="home-actions">
+        <a class="button button-primary" href="#reproducibility">View code sample</a>
+        <a class="button button-outline" href="running/">Explore Running</a>
+      </div>
     </section>
-    <section class="ultra-baseline" aria-label="The 2025 baseline"><div class="wrap">
-      <p class="ultra-kicker">The 2025 baseline</p>
-      <dl class="ultra-stats"><div><dt>Pre-race training runs</dt><dd>35</dd></div><div><dt>Training volume</dt><dd>295 <small>mi</small></dd></div><div><dt>Race elapsed time</dt><dd>8h 43m</dd></div></dl>
-    </div></section>
-    <figure class="ultra-showcase"><div class="wrap">
-      <img src="assets/ultratrain-dashboard-excerpt.png" width="1440" height="900" loading="lazy" decoding="async" alt="Annotated UltraTrain dashboard excerpt showing 35 pre-race runs, 295 training miles, weekly volume including zero-mile weeks, and approximate ten-mile race splits. Notes explain that race day is excluded from training volume and elapsed pace includes stops.">
-      <figcaption>Selected dashboard panels reconstructed from aggregate 2025 results for this public case study. Routes, activity IDs, and personal notes are omitted.</figcaption>
-    </div></figure>
-    <section class="ultra-section ultra-question" aria-labelledby="question-title"><div class="wrap">
-      <p class="eyebrow">01 / The question</p><h2 id="question-title">A result is not an explanation.</h2>
-      <p>The 50-mile finish gave me a result, but it did not explain how my training varied or which patterns deserved attention. I built a local tool to separate training from race day, summarize weekly volume, approximate elapsed pacing, and compare future planned workouts with recorded activity.</p>
-      <p class="ultra-callout">Descriptive analytics today. No validated 100-mile finish prediction.</p>
-    </div></section>
-    <section class="ultra-section ultra-evidence" aria-labelledby="evidence-title"><div class="wrap">
-      <p class="eyebrow">02 / The evidence</p><h2 id="evidence-title">The build was uneven. That matters.</h2>
-      <p>The account export shows 295 training miles across 35 runs before race day. Weekly mileage rose into September, then dipped sharply and fluctuated through November. The pattern is a baseline for asking better questions, not a recipe for the next race.</p>
-      <figure class="ultra-chart">
-        <div class="ultra-chart-head"><h3>Weekly training miles</h3><span>Peak 31.1 mi</span></div>
-        <div class="ultra-bars" role="img" aria-label="Nineteen weeks of training from July to November 2025. Mileage peaked at 31.1 miles in September; three weeks have no recorded running miles. Exact values are in the table below.">
-          <span title="Jul 14: 6.0 mi" style="height:17%"></span><span title="Jul 21: 0.0 mi" style="height:1%"></span><span title="Jul 28: 3.2 mi" style="height:9%"></span>
-          <span title="Aug 4: 19.5 mi" style="height:56%"></span><span title="Aug 11: 15.5 mi" style="height:44%"></span><span title="Aug 18: 18.0 mi" style="height:51%"></span><span title="Aug 25: 27.6 mi" style="height:79%"></span>
-          <span title="Sep 1: 23.9 mi" style="height:68%"></span><span title="Sep 8: 25.6 mi" style="height:73%"></span><span title="Sep 15: 27.6 mi" style="height:79%"></span><span class="peak" title="Sep 22: 31.1 mi" style="height:89%"></span><span title="Sep 29: 0.0 mi" style="height:1%"></span>
-          <span title="Oct 6: 9.1 mi" style="height:26%"></span><span title="Oct 13: 23.7 mi" style="height:68%"></span><span title="Oct 20: 18.0 mi" style="height:51%"></span><span title="Oct 27: 15.0 mi" style="height:43%"></span>
-          <span title="Nov 3: 16.4 mi" style="height:47%"></span><span title="Nov 10: 14.9 mi" style="height:43%"></span><span title="Nov 17: 0.0 mi" style="height:1%"></span>
+
+    <section class="case-section case-section--surface" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <h2 class="case-heading" id="evidence-title">The 2025 baseline</h2>
+        <div class="case-chart-area" data-chart-switcher>
+          <fieldset class="case-chart-controls" data-chart-controls hidden>
+            <legend>Chart view</legend>
+            <label><input type="radio" name="ultratrain-chart" value="weekly" checked> <span>Weekly mileage</span></label>
+            <label><input type="radio" name="ultratrain-chart" value="pace"> <span>Race splits</span></label>
+          </fieldset>
+
+          <div class="case-grid case-grid--two case-evidence-grid" data-chart-view="weekly">
+            <figure class="case-figure case-figure--tint" aria-labelledby="weekly-chart-title">
+              <p class="technical-label">UltraTrain / Jul–Nov 2025</p>
+              <h3 id="weekly-chart-title">Weekly training miles</h3>
+              <div class="case-plot" data-table-chart data-direction="vertical" data-unit="mi" data-max="35" data-point-label="Inspect a week"></div>
+              <figcaption>19 weeks · peak 31.1 mi · race day excluded</figcaption>
+            </figure>
+            <div class="case-evidence-side">
+              <dl class="case-metrics">
+                <div><dt>Pre-race runs</dt><dd>35</dd></div>
+                <div><dt>Training mi</dt><dd>295</dd></div>
+                <div><dt>Race elapsed</dt><dd>8h 43m</dd></div>
+              </dl>
+              <p>Recorded mileage climbed into September, then dipped and fluctuated through November. The baseline includes three weeks with zero recorded running miles.</p>
+              <details class="case-disclosure">
+                <summary>Open the weekly mileage table</summary>
+                <table class="case-table" data-chart-table>
+                  <caption>Running miles by week before the 2025 JFK 50</caption>
+                  <thead><tr><th scope="col">Week of</th><th scope="col">Miles</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Jul 14</th><td data-value="6">6.0</td></tr>
+                    <tr><th scope="row">Jul 21</th><td data-value="0">0.0</td></tr>
+                    <tr><th scope="row">Jul 28</th><td data-value="3.2">3.2</td></tr>
+                    <tr><th scope="row">Aug 4</th><td data-value="19.5">19.5</td></tr>
+                    <tr><th scope="row">Aug 11</th><td data-value="15.5">15.5</td></tr>
+                    <tr><th scope="row">Aug 18</th><td data-value="18">18.0</td></tr>
+                    <tr><th scope="row">Aug 25</th><td data-value="27.6">27.6</td></tr>
+                    <tr><th scope="row">Sep 1</th><td data-value="23.9">23.9</td></tr>
+                    <tr><th scope="row">Sep 8</th><td data-value="25.6">25.6</td></tr>
+                    <tr><th scope="row">Sep 15</th><td data-value="27.6">27.6</td></tr>
+                    <tr data-highlight><th scope="row">Sep 22</th><td data-value="31.1">31.1</td></tr>
+                    <tr><th scope="row">Sep 29</th><td data-value="0">0.0</td></tr>
+                    <tr><th scope="row">Oct 6</th><td data-value="9.1">9.1</td></tr>
+                    <tr><th scope="row">Oct 13</th><td data-value="23.7">23.7</td></tr>
+                    <tr><th scope="row">Oct 20</th><td data-value="18">18.0</td></tr>
+                    <tr><th scope="row">Oct 27</th><td data-value="15">15.0</td></tr>
+                    <tr><th scope="row">Nov 3</th><td data-value="16.4">16.4</td></tr>
+                    <tr><th scope="row">Nov 10</th><td data-value="14.9">14.9</td></tr>
+                    <tr><th scope="row">Nov 17</th><td data-value="0">0.0</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </div>
+          </div>
+
+          <div class="case-grid case-grid--two case-evidence-grid" data-chart-view="pace" id="race-splits">
+            <figure class="case-figure case-figure--tint" aria-labelledby="pacing-title">
+              <p class="technical-label">UltraTrain / 2025 JFK 50</p>
+              <h3 id="pacing-title">Elapsed pace by 10-mile segment</h3>
+              <div class="case-plot" data-table-chart data-direction="horizontal" data-unit="min/mi" data-max="720" data-point-label="Inspect a race segment"></div>
+              <figcaption>Approximate segments · minutes per mile · elapsed pace includes stops</figcaption>
+            </figure>
+            <div class="case-evidence-side">
+              <dl class="case-metrics case-metrics--two">
+                <div><dt>Fastest segment</dt><dd>20–30 mi</dd></div>
+                <div><dt>Elapsed pace</dt><dd>8:34</dd></div>
+              </dl>
+              <p>The middle segment was fastest, and later segments slowed. The equal-distance comparison excludes the final 1.4 miles recorded by GPS.</p>
+              <details class="case-disclosure">
+                <summary>Open the race split table</summary>
+                <table class="case-table" data-chart-table>
+                  <caption>Approximate 10-mile segments by elapsed pace</caption>
+                  <thead><tr><th scope="col">Segment</th><th scope="col">Min per mile</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">0–10 mi</th><td data-value="662">11:02</td></tr>
+                    <tr><th scope="row">10–20 mi</th><td data-value="619">10:19</td></tr>
+                    <tr data-highlight><th scope="row">20–30 mi</th><td data-value="514">8:34</td></tr>
+                    <tr><th scope="row">30–40 mi</th><td data-value="614">10:14</td></tr>
+                    <tr><th scope="row">40–50 mi</th><td data-value="648">10:48</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </div>
+          </div>
         </div>
-        <div class="ultra-months" aria-hidden="true"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
-        <figcaption>Training runs only. The 50-mile event is excluded; zero-mile weeks remain visible. This describes recorded activity, not fitness or injury risk.</figcaption>
-      </figure>
-      <details class="ultra-data"><summary>See the weekly mileage data</summary>
-        <table><caption>Running miles by week before the 2025 race</caption><thead><tr><th scope="col">Week of</th><th scope="col">Miles</th></tr></thead><tbody>
-          <tr><th scope="row">Jul 14</th><td>6.0</td></tr><tr><th scope="row">Jul 21</th><td>0.0</td></tr><tr><th scope="row">Jul 28</th><td>3.2</td></tr>
-          <tr><th scope="row">Aug 4</th><td>19.5</td></tr><tr><th scope="row">Aug 11</th><td>15.5</td></tr><tr><th scope="row">Aug 18</th><td>18.0</td></tr><tr><th scope="row">Aug 25</th><td>27.6</td></tr>
-          <tr><th scope="row">Sep 1</th><td>23.9</td></tr><tr><th scope="row">Sep 8</th><td>25.6</td></tr><tr><th scope="row">Sep 15</th><td>27.6</td></tr><tr><th scope="row">Sep 22</th><td>31.1</td></tr><tr><th scope="row">Sep 29</th><td>0.0</td></tr>
-          <tr><th scope="row">Oct 6</th><td>9.1</td></tr><tr><th scope="row">Oct 13</th><td>23.7</td></tr><tr><th scope="row">Oct 20</th><td>18.0</td></tr><tr><th scope="row">Oct 27</th><td>15.0</td></tr>
-          <tr><th scope="row">Nov 3</th><td>16.4</td></tr><tr><th scope="row">Nov 10</th><td>14.9</td></tr><tr><th scope="row">Nov 17</th><td>0.0</td></tr>
-        </tbody></table>
-      </details>
-    </div></section>
-    <section class="ultra-section ultra-pacing" aria-labelledby="pacing-title"><div class="wrap">
-      <p class="eyebrow">03 / Race-day pacing</p><h2 id="pacing-title">A finish time needs context.</h2>
-      <p>Approximate elapsed pace by 10-mile section from the race track. The middle section was fastest; later sections slowed. Elapsed pace includes stops, and without heart rate, fueling, or effort notes I cannot identify the cause.</p>
-      <ol class="ultra-splits" aria-label="Elapsed pace by 10-mile section"><li><span>0–10 mi</span><strong>11:02</strong><small>per mile</small></li><li><span>10–20 mi</span><strong>10:19</strong><small>per mile</small></li><li class="fastest"><span>20–30 mi</span><strong>8:34</strong><small>per mile</small></li><li><span>30–40 mi</span><strong>10:14</strong><small>per mile</small></li><li><span>40–50 mi</span><strong>10:48</strong><small>per mile</small></li></ol>
-      <p class="ultra-note">The final 1.4 GPS miles are excluded from these equal-distance comparisons. Segment boundaries are approximate.</p>
-    </div></section>
-    <section class="ultra-section ultra-product" aria-labelledby="product-title"><div class="wrap">
-      <p class="eyebrow">04 / The product</p><h2 id="product-title">From export to a useful review.</h2>
-      <p>UltraTrain reads my requested account export locally, checks and summarizes activities, and generates a static dashboard. It does not send the underlying workout data to a server.</p>
-        <ol class="ultra-flow"><li><span>01</span><h3>Strava export</h3><p>Activity summaries and a detailed race track.</p></li><li><span>02</span><h3>Python pipeline</h3><p>Filter runs, separate race day, calculate weekly volume and splits.</p></li><li><span>03</span><h3>Private dashboard</h3><p>Review the baseline and compare a plan with recorded training.</p></li></ol>
-        <p class="ultra-code-link"><a href="https://github.com/Jnoble555/personal-website/tree/main/projects/ultratrain" target="_blank" rel="noopener noreferrer">Explore the public code sample <span aria-hidden="true">↗</span></a><span>Runnable with synthetic data; the private export and dashboard are not included.</span></p>
-    </div></section>
-    <section class="ultra-section ultra-decisions" aria-labelledby="decisions-title"><div class="wrap">
-      <p class="eyebrow">05 / Design decisions</p><h2 id="decisions-title">The honest boundaries are part of the product.</h2>
-      <dl><div><dt>Keep zero-mile weeks</dt><dd>Missing weeks stay visible so a chart cannot suggest uninterrupted growth.</dd></div><div><dt>Flag ambiguity</dt><dd>A checked-off workout recorded after midnight is flagged for review instead of silently matched.</dd></div><div><dt>Do not invent physiology</dt><dd>The export lacks heart-rate samples and consistent effort notes. Pace cannot establish fatigue or readiness.</dd></div></dl>
-    </div></section>
-    <section class="ultra-next" aria-labelledby="next-title"><div class="wrap">
-      <p class="ultra-kicker">06 / What comes next</p><h2 id="next-title">The next 100 miles are new evidence.</h2>
-      <p>As the 28-week Umstead build unfolds, I can add short effort, recovery, and fueling notes, refresh the account export, and compare planned versus recorded training. After the race, the project can assess which expectations held up. A predictive model would require a separate, larger dataset and a genuine evaluation.</p>
-      <p class="ultra-next-foot">Jack Noble <span aria-hidden="true">·</span> Product + data <span aria-hidden="true">·</span> UltraTrain is an active project</p>
-    </div></section>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="product-title">
+      <div class="wrap">
+        <h2 class="case-heading" id="product-title">From export to race review</h2>
+        <p class="case-lead" id="question-title">A finish time gives me one result. UltraTrain makes the completed build measurable before I review the next 100-mile plan.</p>
+        <div class="case-grid case-grid--three">
+          <article class="case-card">
+            <p class="technical-label">Input</p>
+            <h3>Account export</h3>
+            <p>Activity summaries and a race track from my Strava export provide the source material for the private dashboard.</p>
+          </article>
+          <article class="case-card">
+            <p class="technical-label">Implementation</p>
+            <h3>Python pipeline</h3>
+            <p>Filter runs, separate race day, retain zero-mile weeks and calculate weekly volume and elapsed splits.</p>
+          </article>
+          <article class="case-card">
+            <p class="technical-label">Design choice</p>
+            <h3 id="decisions-title">Review uncertain matches</h3>
+            <p>Flag possible after-midnight matches for review before assigning them to the plan.</p>
+          </article>
+        </div>
+        <details class="case-disclosure">
+          <summary>Open the data preparation notes</summary>
+          <div>
+            <p>The local pipeline reads the raw metric columns when an export repeats display columns, converts meters to miles and checks for positive, finite measurements. It groups pre-race runs into Monday-start weeks and retains zero-mile weeks. The published weekly figures are rounded to one decimal place.</p>
+            <p>The public example flags a possible overnight match when a completed plan entry has no run on that date and a run starts before 4 a.m. the next day. The flag leaves the match for human review.</p>
+            <p>The private pipeline generates the dashboard locally. The charts here use the previously published training aggregates and approximate splits.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="outcome-title">
+      <div class="wrap">
+        <h2 class="case-heading" id="outcome-title">What the evidence can support</h2>
+        <p class="case-lead">The dashboard reconstructs training and pacing. Heart rate, consistent effort notes and causes of pace changes are outside the analysis.</p>
+        <div class="case-grid case-grid--two">
+          <article class="case-card">
+            <p class="technical-label">Outcome</p>
+            <h3>A usable baseline</h3>
+            <p>The 2025 build provides a reference for reviewing the 28-week plan toward Umstead. A public plan-versus-recorded chart needs both series approved for release, and a finish-time prediction would require a separate dataset and validation.</p>
+          </article>
+          <article class="case-card" id="reproducibility">
+            <p class="technical-label">Reproducibility</p>
+            <h3>Synthetic public excerpt</h3>
+            <p>The standard-library Python example uses fictional CSVs to demonstrate run filtering, weekly aggregation and overnight-match review.</p>
+            <details class="case-disclosure">
+              <summary>Run the synthetic example</summary>
+              <div>
+                <p>From the repository root:</p>
+                <pre class="case-code"><code>cd projects/ultratrain
+python -B sample.py examples/activities.csv --race-date 2025-11-22 --plan examples/plan.csv</code></pre>
+                <p>Expected fixture output: four pre-race runs, 29.0 training miles, a 50.0-mile race, zero-mile weeks and a possible overnight match for October 2. The example reproduces aggregate calculations and the flagging rule. The private dashboard and GPS split calculation stay outside the public sample.</p>
+              </div>
+            </details>
+            <a class="button button-outline" href="https://github.com/Jnoble555/personal-website/tree/main/projects/ultratrain">Browse the Python sample</a>
+          </article>
+        </div>
+        <details class="case-disclosure">
+          <summary>View the published dashboard excerpt</summary>
+          <figure class="case-figure">
+            <img src="assets/ultratrain-dashboard-excerpt.png" width="1440" height="900" loading="lazy" decoding="async" alt="UltraTrain dashboard excerpt showing 35 pre-race runs, 295 training miles, weekly volume including zero-mile weeks, and approximate ten-mile race splits.">
+            <figcaption>Selected panels reconstructed from the published 2025 aggregates. The activity export, routes and notes remain private.</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer wrap"><span>© 2026 Jack Noble</span><div><a href="mailto:jnoble12@fordham.edu">Email</a><a href="https://www.linkedin.com/in/john-noble5/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="index.html#work">Back to work ↑</a></div></footer>
+
+  <footer class="case-next wrap" aria-labelledby="next-title">
+    <h2 class="case-heading" id="next-title">More work</h2>
+    <div class="home-actions">
+      <a class="button button-primary" href="index.html#work">Selected work</a>
+      <a class="button button-outline" href="/lab/training-log-matcher/">Training log experiment</a>
+    </div>
+    <nav class="home-footer-nav" aria-label="Footer navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="mailto:jnoble12@fordham.edu">Email</a>
+      <a href="https://www.linkedin.com/in/john-noble5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </footer>
 </body>
 </html>

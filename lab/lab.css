@@ -1,0 +1,40 @@
+.lab-app-card { align-content: start; gap: var(--space-16); }
+.lab-app-card .button { justify-self: start; }
+.lab-record {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  padding: var(--space-16);
+  margin: var(--space-12) 0;
+  border: 1px solid var(--line);
+}
+.lab-record legend { font-size: 0.8125rem; font-weight: 600; }
+#matcher-form > label, .lab-record label {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+#matcher-form :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--target-size);
+  padding: var(--space-8);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-4);
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+}
+#matcher-form { gap: var(--space-16); }
+#matcher-form button { font-family: inherit; cursor: pointer; }
+#matcher-form button:disabled { cursor: default; opacity: 0.65; }
+.lab-results { background: var(--moss-light); gap: var(--space-20); }
+#results { display: grid; gap: var(--space-16); }
+.lab-result { padding-block-end: var(--space-16); border-bottom: 1px solid var(--control-line); }
+.lab-result h4 { margin: 0 0 var(--space-8); }
+#input-error { color: var(--accent); font-weight: 600; }
+@media (max-width: 400px) {
+  .lab-record { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketball SQL Explorer — Jack Noble</title>
+<meta name="description" content="Run real SQLite queries against the verified five-champion basketball sample in your browser.">
+<link rel="canonical" href="https://jacknoble.org/lab/basketball-sql-explorer/">
+<meta property="og:url" content="https://jacknoble.org/lab/basketball-sql-explorer/">
+<meta property="og:title" content="Basketball SQL Explorer">
+<meta property="og:description" content="Run real SQLite queries against the verified five-champion basketball sample in your browser.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=20261119">
+<link rel="stylesheet" href="/case-studies.css">
+<link rel="stylesheet" href="/lab/lab.css">
+<link rel="stylesheet" href="./explorer.css">
+<script src="./explorer.js" defer>
+</script>
+</head>
+<body class="case-study">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="home-header wrap">
+<a class="home-brand" href="/">Jack Noble</a>
+<nav class="home-nav" aria-label="Main navigation">
+<a href="/#work">Work</a>
+<a href="/#experience">Experience</a>
+<a href="/lab/" aria-current="page">Lab</a>
+<a href="/running/">Running</a>
+</nav>
+<a class="button button-outline home-resume" href="/assets/Jack-Noble-Resume.pdf">Résumé</a>
+</header>
+<main id="main" tabindex="-1">
+<section class="case-hero wrap">
+<a class="case-breadcrumb" href="/lab/">Back to Project Lab</a>
+<p class="technical-label">Project Lab / SQL.js + SQLite</p>
+<h1>Basketball SQL explorer</h1>
+<p class="case-lead">Ask a question. Write real SQL. Inspect five championship seasons.</p>
+<p>Queries run locally in a disposable database. Explore regular-season records from the verified five-team Championship DNA sample.</p>
+<a class="button button-outline" href="/celtics.html">Read Championship DNA</a>
+</section>
+<section class="case-section case-section--tint">
+<div class="wrap">
+<h2 class="case-heading">Explore the sample</h2>
+<p id="sql-script-note" class="case-card">JavaScript, Web Workers and WebAssembly are required to execute queries. The schema, sample rows and Python instructions below remain available.</p>
+<div class="sql-layout">
+<aside class="case-card" aria-labelledby="schema-title">
+<p class="technical-label">One table / Five rows</p>
+<h3 id="schema-title">championship_teams</h3>
+<dl class="sql-schema">
+<dt>team_name</dt>
+<dd>TEXT NOT NULL · Champion and year</dd>
+<dt>year</dt>
+<dd>INTEGER NOT NULL · Season ending year</dd>
+<dt>wins</dt>
+<dd>INTEGER NOT NULL · Regular-season wins</dd>
+<dt>losses</dt>
+<dd>INTEGER NOT NULL · Regular-season losses</dd>
+</dl>
+<p class="case-note">All rows are champions. Season lengths vary. There is no non-champion table or JOIN example.</p>
+</aside>
+<form id="sql-form" class="case-card">
+<label for="example">Example query</label>
+<select id="example" aria-describedby="example-explanation">
+</select>
+<p id="example-explanation" class="case-note">Examples demonstrate filters, sorting, calculations, aggregates and grouping.</p>
+<label for="query">SQL query</label>
+<textarea id="query" rows="9" maxlength="10000" required spellcheck="false">SELECT team_name, year, wins, losses,
+       ROUND(100.0 * wins / (wins + losses), 1) AS win_pct
+FROM championship_teams
+ORDER BY win_pct DESC, year DESC;</textarea>
+<div class="home-actions">
+<button id="run-query" class="button button-primary" disabled type="submit">Run Query</button>
+<button id="reset-query" class="button button-outline" disabled type="button">Reset</button>
+</div>
+<p class="case-note">One SELECT or WITH query · 2-second execution limit · up to 200 rows, 30 columns and 64,000 output characters. Cells over 2,000 characters are shortened. Binary values show their byte length.</p>
+</form>
+</div>
+<section class="case-card" aria-labelledby="result-title">
+<div class="sql-result-heading">
+<h3 id="result-title">Query results</h3>
+<button type="button" class="button button-outline" id="export-csv" disabled>Export CSV</button>
+</div>
+<p id="sql-status" role="status">Waiting for SQL.js initialization.</p>
+<p id="sql-error" role="alert">
+</p>
+<div id="query-results" class="sql-scroll" role="region" aria-label="Scrollable query results" tabindex="0">
+</div>
+<p class="case-note">CSV exports contain the displayed result, including any truncation. Text and headers that could be interpreted as spreadsheet formulas receive a leading apostrophe.</p>
+</section>
+</div>
+</section>
+<section class="case-section">
+<div class="wrap">
+<h2 class="case-heading">Five champions, a focused dataset.</h2>
+<p>The published Championship DNA case examines 11 champions and 330 team-seasons. This application uses the separate five-team SQLite sample and cannot reproduce the full study, predict champions, or compare champions with non-champions.</p>
+<div class="sql-scroll" role="region" aria-label="Scrollable sample records" tabindex="0">
+<table class="case-table">
+<caption>Verified source records</caption>
+<thead>
+<tr>
+<th scope="col">Team</th>
+<th scope="col">Year</th>
+<th scope="col">Wins</th>
+<th scope="col">Losses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">2024 Celtics</th>
+<td>2024</td>
+<td>64</td>
+<td>18</td>
+</tr>
+<tr>
+<th scope="row">2020 Lakers</th>
+<td>2020</td>
+<td>52</td>
+<td>19</td>
+</tr>
+<tr>
+<th scope="row">2023 Nuggets</th>
+<td>2023</td>
+<td>53</td>
+<td>29</td>
+</tr>
+<tr>
+<th scope="row">2022 Warriors</th>
+<td>2022</td>
+<td>53</td>
+<td>29</td>
+</tr>
+<tr>
+<th scope="row">2021 Bucks</th>
+<td>2021</td>
+<td>46</td>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="case-disclosure">
+<summary>Sources, safeguards and reproducibility</summary>
+<p>The database preserves the championship_teams schema from the <a href="https://github.com/Jnoble555/personal-website/blob/main/projects/championship-dna/analyze.py">Python SQLite example</a>. The <a href="https://github.com/Jnoble555/personal-website/blob/main/projects/championship-dna/champions_2020_2024.csv">source CSV</a> links each record to its NBA source. Run <code>python projects/championship-dna/analyze.py</code> from the repository root to reproduce the default win-percentage comparison.</p>
+<p>SQL.js 1.17.0 is hosted locally under the <a href="/assets/vendor/sqljs-1.17.0/LICENSE">MIT license</a>. Each execution starts a fresh Web Worker and in-memory database. SQLite query-only mode and a subquery wrapper prevent writes. A 16 MiB SQLite heap limit and the worker deadline limit resource use. Startup has a separate 15-second deadline. Time shown covers statement preparation and iteration, excluding initialization.</p>
+<p>The result limit bounds display size. A costly query can still exhaust worker resources; Reset or a new query starts fresh. Queries are never sent to a server or persisted. WebAssembly and Web Workers are required.</p>
+</details>
+</div>
+</section>
+</main>
+<footer class="case-next wrap">
+<h2 class="case-heading">Keep exploring.</h2>
+<div class="home-actions">
+<a class="button button-primary" href="/lab/">Project Lab</a>
+<a class="button button-outline" href="/ultratrain.html">Read UltraTrain</a>
+</div>
+<nav class="home-footer-nav" aria-label="Footer navigation">
+<a href="/#about">About</a>
+<a href="/#contact">Contact</a>
+<a href="mailto:jnoble12@fordham.edu">Email</a>
+</nav>
+</footer>
+</body>
+</html>

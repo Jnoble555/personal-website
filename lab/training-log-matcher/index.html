@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Log Matcher — Jack Noble</title>
+<meta name="description" content="Edit synthetic workout records and inspect date matches, unmatched activities, and overnight review flags.">
+<link rel="canonical" href="https://jacknoble.org/lab/training-log-matcher/">
+<meta property="og:url" content="https://jacknoble.org/lab/training-log-matcher/">
+<meta property="og:title" content="Training Log Matcher">
+<meta property="og:description" content="Edit synthetic workout records and inspect date matches, unmatched activities, and overnight review flags.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=20261119">
+<link rel="stylesheet" href="/case-studies.css">
+<link rel="stylesheet" href="/lab/lab.css">
+<script type="module" src="./matcher.js">
+</script>
+</head>
+<body class="case-study">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="home-header wrap">
+<a class="home-brand" href="/">Jack Noble</a>
+<nav class="home-nav" aria-label="Main navigation">
+<a href="/#work">Work</a>
+<a href="/#experience">Experience</a>
+<a href="/lab/" aria-current="page">Lab</a>
+<a href="/running/">Running</a>
+</nav>
+<a class="button button-outline home-resume" href="/assets/Jack-Noble-Resume.pdf">Résumé</a>
+</header>
+<main id="main" tabindex="-1">
+<section class="case-hero wrap">
+<a class="case-breadcrumb" href="/lab/">Back to Project Lab</a>
+<p class="technical-label">Project Lab / Synthetic data</p>
+<h1>Training log matcher</h1>
+<p class="case-lead">Explore how a workout recorded after midnight can leave a planned session uncertain.</p>
+<p class="case-role">Jack Noble · Python implementation and product design · Browser demonstration</p>
+<div class="home-actions">
+<a class="button button-primary" href="#demo">Inspect the demo</a>
+<a class="button button-outline" href="https://github.com/Jnoble555/personal-website/blob/main/projects/ultratrain/sample.py">View Python source</a>
+</div>
+</section>
+<section class="case-section case-section--tint" id="demo">
+<div class="wrap">
+<h2 class="case-heading">Inspect the example</h2>
+<p>All records are synthetic. Try changing activity 2 from 00:30 to 04:00, or move it to the planned date. Run matching to compare the result. Inputs stay in this tab's memory.</p>
+<p id="script-note" class="case-card">JavaScript is required to run the matcher. Inspect the synthetic inputs and expected result below, or run the linked Python example locally.</p>
+<div class="case-grid case-grid--two">
+<form class="case-card" id="matcher-form">
+<h3>Fictional activity and plan inputs</h3>
+<label>Race date<input type="date" name="race-date" value="2025-11-22" required min="2000-01-01" max="2100-12-31">
+</label>
+<fieldset class="lab-record" data-activity>
+<legend>Synthetic activity 2</legend>
+<label>Started (local time)<input type="datetime-local" name="start-1" value="2025-10-03T00:30" required min="2000-01-01T00:00" max="2100-12-31T23:59">
+</label>
+<label>Activity type<select name="type-1">
+<option selected>Run</option>
+<option>Ride</option>
+</select>
+</label>
+<label>Miles<input type="number" name="miles-1" value="5.0" required min="0.001" max="1000" step="any">
+</label>
+<label>Elapsed minutes<input type="number" name="elapsed-1" value="56.0" required min="0.001" max="100000" step="any">
+</label>
+</fieldset>
+<details class="case-disclosure">
+<summary>Inspect the other five activity records</summary>
+<fieldset class="lab-record" data-activity>
+<legend>Synthetic activity 1</legend>
+<label>Started (local time)<input type="datetime-local" name="start-0" value="2025-10-01T07:00" required min="2000-01-01T00:00" max="2100-12-31T23:59">
+</label>
+<label>Activity type<select name="type-0">
+<option selected>Run</option>
+<option>Ride</option>
+</select>
+</label>
+<label>Miles<input type="number" name="miles-0" value="4.0" required min="0.001" max="1000" step="any">
+</label>
+<label>Elapsed minutes<input type="number" name="elapsed-0" value="43.0" required min="0.001" max="100000" step="any">
+</label>
+</fieldset>
+<fieldset class="lab-record" data-activity>
+<legend>Synthetic activity 3</legend>
+<label>Started (local time)<input type="datetime-local" name="start-2" value="2025-10-08T18:00" required min="2000-01-01T00:00" max="2100-12-31T23:59">
+</label>
+<label>Activity type<select name="type-2">
+<option>Run</option>
+<option selected>Ride</option>
+</select>
+</label>
+<label>Miles<input type="number" name="miles-2" value="12.0" required min="0.001" max="1000" step="any">
+</label>
+<label>Elapsed minutes<input type="number" name="elapsed-2" value="52.0" required min="0.001" max="100000" step="any">
+</label>
+</fieldset>
+<fieldset class="lab-record" data-activity>
+<legend>Synthetic activity 4</legend>
+<label>Started (local time)<input type="datetime-local" name="start-3" value="2025-10-15T07:15" required min="2000-01-01T00:00" max="2100-12-31T23:59">
+</label>
+<label>Activity type<select name="type-3">
+<option selected>Run</option>
+<option>Ride</option>
+</select>
+</label>
+<label>Miles<input type="number" name="miles-3" value="8.0" required min="0.001" max="1000" step="any">
+</label>
+<label>Elapsed minutes<input type="number" name="elapsed-3" value="87.0" required min="0.001" max="100000" step="any">
+</label>
+</fieldset>
+<fieldset class="lab-record" data-activity>
+<legend>Synthetic activity 5</legend>
+<label>Started (local time)<input type="datetime-local" name="start-4" value="2025-11-05T06:30" required min="2000-01-01T00:00" max="2100-12-31T23:59">
+</label>
+<label>Activity type<select name="type-4">
+<option selected>Run</option>
+<option>Ride</option>
+</select>
+</label>
+<label>Miles<input type="number" name="miles-4" value="12.0" required min="0.001" max="1000" step="any">
+</label>
+<label>Elapsed minutes<input type="number" name="elapsed-4" value="132.0" required min="0.001" max="100000" step="any">
+</label>
+</fieldset>
+<fieldset class="lab-record" data-activity>
+<legend>Synthetic activity 6</legend>
+<label>Started (local time)<input type="datetime-local" name="start-5" value="2025-11-22T07:00" required min="2000-01-01T00:00" max="2100-12-31T23:59">
+</label>
+<label>Activity type<select name="type-5">
+<option selected>Run</option>
+<option>Ride</option>
+</select>
+</label>
+<label>Miles<input type="number" name="miles-5" value="50.0" required min="0.001" max="1000" step="any">
+</label>
+<label>Elapsed minutes<input type="number" name="elapsed-5" value="560.0" required min="0.001" max="100000" step="any">
+</label>
+</fieldset>
+</details>
+<fieldset class="lab-record" data-plan>
+<legend>Synthetic planned session 1</legend>
+<label>Planned date<input type="date" name="date-0" value="2025-10-02" required min="2000-01-01" max="2100-12-31">
+</label>
+<label>Planned miles<input type="number" name="planned-0" value="5" required min="0.001" max="1000" step="any">
+</label>
+<label>Marked done<select name="done-0">
+<option value="yes" selected>Yes</option>
+<option value="no">No</option>
+</select>
+</label>
+</fieldset>
+<fieldset class="lab-record" data-plan>
+<legend>Synthetic planned session 2</legend>
+<label>Planned date<input type="date" name="date-1" value="2025-10-15" required min="2000-01-01" max="2100-12-31">
+</label>
+<label>Planned miles<input type="number" name="planned-1" value="8" required min="0.001" max="1000" step="any">
+</label>
+<label>Marked done<select name="done-1">
+<option value="yes" selected>Yes</option>
+<option value="no">No</option>
+</select>
+</label>
+</fieldset>
+<div class="home-actions">
+<button class="button button-primary" type="submit" disabled id="run">Run matching</button>
+<button class="button button-outline" type="reset" disabled id="reset">Reset example</button>
+</div>
+<p id="feedback" role="status">Expected fixture result shown alongside the inputs.</p>
+<p id="input-error" role="alert">
+</p>
+</form>
+<section class="case-card lab-results" aria-labelledby="results-title">
+<h3 id="results-title">Matching results</h3>
+<dl class="case-metrics">
+<div>
+<dt>Pre-race runs</dt>
+<dd id="run-count">4</dd>
+</div>
+<div>
+<dt>Training miles</dt>
+<dd id="total-miles">29.0</dd>
+</div>
+<div>
+<dt>Race miles</dt>
+<dd id="race-miles">50.0</dd>
+</div>
+</dl>
+<p id="result-context">Expected result for the original synthetic fixture.</p>
+<div id="results">
+<h4>Uncertain / October 2, 2025</h4>
+<p>A next-day run at 00:30 occurs before 04:00. Review whether it belongs to the October 2 planned session.</p>
+<h4>Matched / October 15, 2025</h4>
+<p>A run exists on the planned date.</p>
+<h4>Unmatched activity dates</h4>
+<p>October 1 and November 5 have no eligible same-date or overnight plan. The ride and race are excluded from training totals.</p>
+</div>
+</section>
+</div>
+</div>
+</section>
+<section class="case-section">
+<div class="wrap">
+<h2 class="case-heading">Method and limitations</h2>
+<details class="case-disclosure">
+<summary>How the matching rule works</summary>
+<p>A completed planned session with positive mileage matches when any run occurs on the same calendar date. If no same-date run exists, a run on the next day before 04:00 is flagged as uncertain. At 04:00 it falls outside the rule. Distance similarity is not a matching criterion. A record can be a candidate for multiple plans; a person must resolve ambiguity.</p>
+<p>Training totals include all valid Run activities strictly before race day. The longest run on race day supplies race mileage. Rides and later runs are excluded. The overnight rule examines all runs, just as the Python excerpt does, independently of the training cutoff.</p>
+</details>
+<div class="case-grid case-grid--three">
+<article class="case-card">
+<h3>Verified fixture</h3>
+<p>Defaults come from the public synthetic activity and plan CSVs. The browser uses normalized miles and local date/time fields. The Python reader uses raw metric columns after duplicate display columns.</p>
+</article>
+<article class="case-card">
+<h3>Human review</h3>
+<p>Same-date and unmatched labels explain the excerpt's date tests. They are a demonstration extension, not a one-to-one workout assignment or the private training pipeline. This form rejects invalid inputs; Python skips invalid activity rows.</p>
+</article>
+<article class="case-card">
+<h3>Reproduce the result</h3>
+<p>
+<a href="https://github.com/Jnoble555/personal-website/blob/main/projects/ultratrain/README.md">Python commands and fixture documentation</a>
+</p>
+<p>
+<a href="https://github.com/Jnoble555/personal-website/blob/main/projects/ultratrain/examples/activities.csv">Synthetic activities CSV</a> · <a href="https://github.com/Jnoble555/personal-website/blob/main/projects/ultratrain/examples/plan.csv">Synthetic plan CSV</a>
+</p>
+</article>
+</div>
+</div>
+</section>
+</main>
+<footer class="case-next wrap">
+<h2 class="case-heading">Keep exploring.</h2>
+<div class="home-actions">
+<a class="button button-primary" href="/lab/">Project Lab</a>
+<a class="button button-outline" href="/ultratrain.html">Read UltraTrain</a>
+</div>
+<nav class="home-footer-nav" aria-label="Footer navigation">
+<a href="/#about">About</a>
+<a href="/#contact">Contact</a>
+<a href="mailto:jnoble12@fordham.edu">Email</a>
+</nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+.running-hero {
+  background: var(--deep-moss);
+  color: var(--inverse);
+  padding-block: var(--space-72);
+}
+.running-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-64);
+  align-items: center;
+}
+.running-intro > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-24);
+}
+.running-intro :is(h1, h2, p) { margin: 0; }
+.running-intro h1 {
+  font: 400 clamp(2.75rem, 5vw, 4.5rem)/1.08 var(--font-serif);
+  letter-spacing: -0.04em;
+}
+.running-intro h2 { font: 400 2rem/1.2 var(--font-serif); }
+.running-intro .technical-label { color: var(--teal); }
+.running-intro :is(.case-lead, .case-note) { color: var(--inverse); }
+.running-intro a:focus-visible { outline-color: var(--teal); }
+.running-goal {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-32);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius-4);
+}
+.running-countdown { font: 400 2.5rem/1.2 var(--font-serif); color: var(--teal); }
+.running-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: var(--space-24);
+  background: var(--moss-light);
+  border-radius: var(--radius-4);
+}
+.training-dashboard { background: var(--moss-light); }
+.training-dashboard .wrap > *, .training-dashboard .case-grid > * { min-width: 0; }
+.training-empty { display: grid; gap: var(--space-24); padding: var(--space-24); border: 1px solid var(--control-line); background: var(--white); }
+.training-preview-note { padding: var(--space-16); border-left: .3rem solid var(--accent); background: var(--white); color: var(--ink); font-weight: 600; }
+.training-view { display: grid; gap: var(--space-16); }
+.training-figure { display: grid; gap: var(--space-16); margin: 0; padding: var(--space-20); background: var(--white); border: 1px solid var(--line); min-width: 0; }
+.training-figure figcaption { font-weight: 600; }
+.training-plot svg { display: block; width: 100%; min-width: 0; font: 15px var(--font-sans); color: var(--ink); }
+.training-gridline { stroke: var(--line); stroke-width: 1; }
+.training-line-0 { stroke: var(--moss); stroke-width: 3; }
+circle.training-line-0 { fill: var(--moss); }
+.training-line-1 { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 4; }
+circle.training-line-1 { fill: var(--accent); }
+.training-legend { display: flex; flex-wrap: wrap; gap: var(--space-24); font-size: .875rem; }
+.training-key-0 { border-left: .5rem solid var(--moss); padding-left: var(--space-8); }
+.training-key-1 { border-left: .5rem dashed var(--accent); padding-left: var(--space-8); }
+.training-inspector { display: grid; gap: var(--space-8); font-size: .875rem; }
+.training-inspector select { font: inherit; min-width: 0; width: 100%; min-height: var(--target-size); padding: var(--space-8); border: 1px solid var(--control-line); background: var(--white); color: var(--ink); }
+.training-figure output { overflow-wrap: anywhere; }
+.training-table-scroll { max-width: 100%; overflow: auto; border: 1px solid var(--line); padding: var(--space-8); }
+.training-table-scroll table { min-width: 35rem; width: 100%; }
+.training-table-scroll caption { text-align: left; font-weight: 600; padding-block: var(--space-12); }
+.training-table-scroll th { white-space: nowrap; }
+.training-week-strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(8rem,1fr)); gap: var(--space-8); padding: 0; list-style: none; }
+.training-week-strip li { display: grid; padding: var(--space-8); border: 1px solid var(--control-line); font-size: .8125rem; }
+.training-week-strip [data-state="running"] { background: var(--moss); color: var(--inverse); }
+.training-week-strip [data-state="unknown"] { border-style: dashed; }
+.training-week-strip [data-state="upcoming"] { background: var(--paper); }
+@media (max-width: 760px) {
+  .running-hero { padding-block: var(--space-40); }
+  .running-intro { grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+  .running-goal { padding: var(--space-24); }
+  .running-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24); }
+}

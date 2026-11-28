@@ -1,0 +1,17 @@
+{
+  "data_kind": "synthetic",
+  "label": "Synthetic training demonstration — not actual Umstead records",
+  "source": "",
+  "as_of": "2024-02-19",
+  "comparison_basis": "monday-sunday-running-training-only",
+  "weeks": [
+    {"week":"2024-01-01","status":"completed","planned_miles":20,"recorded_miles":18,"longest_run_miles":8,"runs":3,"cross_training_minutes":40,"elevation_gain_ft":500},
+    {"week":"2024-01-08","status":"completed","planned_miles":25,"recorded_miles":24,"longest_run_miles":10,"runs":4},
+    {"week":"2024-01-15","status":"completed","planned_miles":0,"recorded_miles":0,"longest_run_miles":0,"runs":0,"cross_training_minutes":60},
+    {"week":"2024-01-22","status":"completed","planned_miles":30,"recorded_miles":32,"longest_run_miles":14,"runs":4,"elevation_gain_ft":1000},
+    {"week":"2024-01-29","status":"missing","planned_miles":28,"recorded_miles":null,"longest_run_miles":null,"runs":null},
+    {"week":"2024-02-05","status":"completed","planned_miles":null,"recorded_miles":22,"longest_run_miles":9,"runs":3},
+    {"week":"2024-02-12","status":"completed","planned_miles":26,"recorded_miles":25,"longest_run_miles":11,"runs":4},
+    {"week":"2024-02-19","status":"upcoming","planned_miles":35,"recorded_miles":null,"longest_run_miles":null,"runs":null}
+  ]
+}

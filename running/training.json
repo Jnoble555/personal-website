@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "historical": {
+    "label": "JFK 50 training / 2025",
+    "source": "/ultratrain.html#evidence-title",
+    "weeks": [
+      {
+        "week": "2025-07-14",
+        "miles": 6.0
+      },
+      {
+        "week": "2025-07-21",
+        "miles": 0.0
+      },
+      {
+        "week": "2025-07-28",
+        "miles": 3.2
+      },
+      {
+        "week": "2025-08-04",
+        "miles": 19.5
+      },
+      {
+        "week": "2025-08-11",
+        "miles": 15.5
+      },
+      {
+        "week": "2025-08-18",
+        "miles": 18.0
+      },
+      {
+        "week": "2025-08-25",
+        "miles": 27.6
+      },
+      {
+        "week": "2025-09-01",
+        "miles": 23.9
+      },
+      {
+        "week": "2025-09-08",
+        "miles": 25.6
+      },
+      {
+        "week": "2025-09-15",
+        "miles": 27.6
+      },
+      {
+        "week": "2025-09-22",
+        "miles": 31.1
+      },
+      {
+        "week": "2025-09-29",
+        "miles": 0.0
+      },
+      {
+        "week": "2025-10-06",
+        "miles": 9.1
+      },
+      {
+        "week": "2025-10-13",
+        "miles": 23.7
+      },
+      {
+        "week": "2025-10-20",
+        "miles": 18.0
+      },
+      {
+        "week": "2025-10-27",
+        "miles": 15.0
+      },
+      {
+        "week": "2025-11-03",
+        "miles": 16.4
+      },
+      {
+        "week": "2025-11-10",
+        "miles": 14.9
+      },
+      {
+        "week": "2025-11-17",
+        "miles": 0.0
+      }
+    ],
+    "comparison_basis": "monday-sunday-running-training-only"
+  },
+  "current": {
+    "label": "Umstead 100 preparation",
+    "source": "",
+    "weeks": [],
+    "data_kind": "approved",
+    "as_of": null,
+    "comparison_basis": "monday-sunday-running-training-only"
+  }
+}

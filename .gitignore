@@ -1,0 +1,9 @@
+/node_modules/
+/playwright-report/
+/test-results/
+/qa-artifacts/
+/_site/
+__pycache__/
+*.pyc
+**/training-draft*.json
+**/weekly-aggregates*.csv

@@ -1,0 +1,21 @@
+.sql-layout { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-24); }
+.sql-layout > * { min-width: 0; }
+.sql-schema { margin: 0; }
+.sql-schema dt { font-family: var(--font-mono); font-size: 0.875rem; }
+.sql-schema dd { margin: 0 0 var(--space-16); font-size: 0.8125rem; color: var(--muted); }
+#sql-form { gap: var(--space-12); }
+#sql-form label { font-weight: 600; font-size: 0.875rem; }
+#sql-form :is(select, textarea) {
+  width: 100%; min-width: 0; padding: var(--space-12);
+  border: 1px solid var(--control-line); border-radius: var(--radius-4);
+  background: var(--white); color: var(--ink); font: inherit; min-height: var(--target-size);
+}
+#sql-form textarea { resize: vertical; font: 500 0.875rem/1.6 var(--font-mono); }
+.sql-result-heading { display: flex; flex-wrap: wrap; gap: var(--space-16); justify-content: space-between; align-items: center; }
+.sql-scroll { min-width: 0; max-width: 100%; overflow: auto; max-height: 32rem; }
+#query-results table { min-width: 36rem; }
+.sql-scroll th, .sql-scroll td { max-width: 28rem; overflow-wrap: anywhere; }
+#sql-error { color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+.case-study button { cursor: pointer; font-family: inherit; }
+.case-study button:disabled { cursor: default; opacity: 0.65; }
+@media (max-width: 760px) { .sql-layout { grid-template-columns: minmax(0, 1fr); } }
